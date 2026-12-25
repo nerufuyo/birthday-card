@@ -1,85 +1,30 @@
-# Birthday Mail for My Love 💌
+<img src=".github/banner.jpg" alt="Birthday Card, a scrapbook birthday page in React with empty photo corners" width="100%">
 
-Peaceful scrapbook-style birthday microsite built with:
+# Birthday Card
 
-- Vite + React + TypeScript
-- Tailwind CSS (v4)
-- Framer Motion
+A birthday card that opens like a scrapbook. Whoever gets the link sees, in this order:
 
-## Experience flow
+1. A small loading bar, while the first photos and the song come in
+2. A wall of slightly crooked photos with sticky notes, and one card in the middle to tap
+3. A letter
+4. An ending with a replay button, which plays all the photos as a full-screen slideshow, four seconds each
 
-1. Soft intro greeting
-2. Collapsed memory stack (tap to open)
-3. Animated memory slideshow (swipe/next/prev)
-4. Gentle love letter
-5. Warm final closing + replay
-6. Floating music toggle (persistent)
+The song starts with the first tap or key press, because browsers don't allow it sooner, and then loops.
 
-## Run locally
+> Everything in `public/` can be seen by anyone who can open the repo or the site. Use photos you are happy to share, and a song you have the rights to.
 
-```bash
-npm install
-npm run dev
-```
+## Making one for somebody
 
-Build check:
+Start it with `npm install` and `npm run dev`, then change these:
 
-```bash
-npm run build
-npm run lint
-```
+| To change | Edit |
+| --- | --- |
+| The name, the letter and the ending | `src/data/content.ts` |
+| Which photos appear, and their captions | `src/data/memories.ts` |
+| The photos themselves | `public/images/` |
+| The song | `public/audio/our-song.mp3`, or its path in `src/data/audio.ts` |
+| The sticky notes and the card in the middle | `src/components/MemoryStack.tsx` |
 
-## Personalize content
+`npm run build` makes the version to put online.
 
-### Main copy
-
-Edit `src/data/content.ts`:
-
-- girlfriend name
-- intro text
-- slideshow labels
-- love letter paragraphs
-- final message
-
-### Memory slides
-
-Edit `src/data/memories.ts`:
-
-- image URLs
-- title/caption/note/date per memory
-
-Recommended image size: around 800–1200px wide, compressed JPG/WebP.
-
-### Music
-
-Edit `src/data/audio.ts` for label/source and add your licensed audio file to:
-
-- `public/audio/our-song.mp3`
-
-If the file is missing, the UI shows a helpful prompt.
-
-## Project structure
-
-```txt
-src/
-  components/
-    IntroSection.tsx
-    MemoryStack.tsx
-    MemorySlideshow.tsx
-    LoveLetter.tsx
-    FinalSection.tsx
-    MusicToggle.tsx
-    FloatingNatureDecor.tsx
-  data/
-    content.ts
-    memories.ts
-    audio.ts
-  utils/
-    animation.ts
-```
-
-## Notes
-
-- Palette is tuned for cream/blush/peach/sage calm mood.
-- Motion respects reduced-motion settings for decorative float effects.
-- Mobile swipe is supported in slideshow transitions.
+The paper look is Tailwind CSS 4 with Caveat and Indie Flower for the handwriting. The rest is React 19, TypeScript, Vite and Framer Motion.
